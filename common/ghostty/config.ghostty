@@ -12,9 +12,11 @@ clipboard-paste-protection = false
 clipboard-read = allow
 clipboard-write = allow
 
-# Pass all standard Ghostty shortcuts through to terminal applications.
+# Pass standard Ghostty shortcuts through to terminal applications, except
+# the paste shortcut used by the Hyprland clipboard picker.
 # Keep the explicit Alt+N translation for the German Mac keyboard.
 keybind = clear
+keybind = ctrl+shift+v=paste_from_clipboard
 # keybind = alt+n=text:~
 
 # Disable ligatures

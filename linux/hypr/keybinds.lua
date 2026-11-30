@@ -243,7 +243,7 @@ hl.bind("XF86MonBrightnessUp", hl.dsp.exec_cmd("brightnessctl set +5%"), { repea
 hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd("brightnessctl set 5%-"), { repeating = true, locked = true })
 
 -- Clipboard
-hl.bind("SUPER + V", hl.dsp.exec_cmd("cliphist list | fuzzel --dmenu | cliphist decode | wl-copy"))
+hl.bind("SUPER + V", hl.dsp.exec_cmd("~/.local/bin/clipboard-paste"))
 
 -- Screenshots: save to Pictures, copy the PNG to the clipboard and notify when done
 hl.bind("SUPER + CTRL + A", hl.dsp.exec_cmd("mkdir -p ~/Pictures && grim - | tee ~/Pictures/screenshot-$(date +'%Y-%m-%d_%H-%M-%S').png | wl-copy --type image/png && notify-send \"Screenshot\" \"Bild aufgenommen und kopiert\""))

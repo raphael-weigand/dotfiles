@@ -112,7 +112,7 @@ install_arch() {
     sudo pacman -Syu --needed --noconfirm \
         base-devel curl git jq neovim tree-sitter-cli tmux zsh zsh-autosuggestions ripgrep fd trash-cli \
         hyprland hyprpm xdg-desktop-portal-hyprland xdg-desktop-portal-gtk qt5-wayland qt6-wayland polkit-gnome \
-        ghostty chromium wl-clipboard waybar fuzzel quickshell mako libnotify hyprpaper hyprlock hypridle grim slurp cliphist \
+        ghostty chromium wl-clipboard waybar fuzzel quickshell mako libnotify hyprpaper hyprlock hypridle grim slurp cliphist wtype file imagemagick \
         brightnessctl playerctl pavucontrol network-manager-applet bluez bluez-utils blueman \
         thunar tumbler ffmpegthumbnailer file-roller zathura zathura-pdf-mupdf imv remmina freerdp \
         ttf-iosevka-nerd noto-fonts-emoji
@@ -218,6 +218,7 @@ install_links() {
         log "Linking Linux desktop dotfiles"
         find "$DOTFILES_DIR/linux/hypr" -maxdepth 1 -type f -name '*.sh' -exec chmod +x {} +
         find "$DOTFILES_DIR/linux/waybar" -maxdepth 1 -type f -name '*.sh' -exec chmod +x {} +
+        install -Dm755 "$DOTFILES_DIR/linux/hypr/clipboard-paste.sh" "$HOME/.local/bin/clipboard-paste"
         backup_and_link "$DOTFILES_DIR/linux/hypr" "$HOME/.config/hypr"
         backup_and_link "$DOTFILES_DIR/linux/waybar" "$HOME/.config/waybar"
         backup_and_link "$DOTFILES_DIR/linux/mako" "$HOME/.config/mako"

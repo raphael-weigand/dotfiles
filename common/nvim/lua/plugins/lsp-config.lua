@@ -20,7 +20,7 @@ return {
         "neovim/nvim-lspconfig",
         dependencies = {
             "williamboman/mason-lspconfig.nvim",
-            { "hrsh7th/cmp-nvim-lsp", enabled = vim.fn.has("nvim-0.13") == 0 },
+            "hrsh7th/cmp-nvim-lsp",
             {
                 "folke/lazydev.nvim",
                 ft="lua", -- only load on lua files
@@ -32,17 +32,12 @@ return {
             }
         },
         config = function()
-            if vim.fn.has("nvim-0.13") == 0 then
-                vim.lsp.config("*", {
-                    capabilities = require("cmp_nvim_lsp").default_capabilities(),
-                })
-            else
-                vim.lsp.config("*", {
-                    capabilities = { textDocument = { completion = {
-                        completionItem = { snippetSupport = true },
-                    } } },
-                })
-            end
+            local capabilities = require("cmp_nvim_lsp").default_capabilities()
+
+            -- Extend every LSP configuration with completion capabilities.
+            vim.lsp.config("*", {
+                capabilities = capabilities,
+            })
 
             -- Lua-specific settings. Installed Mason servers are enabled by
             -- mason-lspconfig automatically.

@@ -15,7 +15,12 @@ return {
 
             require("luasnip.loaders.from_vscode").lazy_load()
 
+            -- Manual completion only; do not trigger while typing.
+            if vim.fn.exists("+autocomplete") == 1 then
+                vim.opt.autocomplete = false
+            end
             cmp.setup({
+                completion = { autocomplete = false },
                 snippet = {
                     expand = function(args)
                         luasnip.lsp_expand(args.body)
@@ -23,12 +28,12 @@ return {
                 },
                 window = {
                     completion = {
-                        border = "none",
-                        winhighlight = "Normal:Pmenu,FloatBorder:Pmenu,CursorLine:PmenuSel,Search:None",
+                        border = "rounded",
+                        winhighlight = "Normal:Pmenu,FloatBorder:CmpBorder,CursorLine:PmenuSel,Search:None",
                     },
                     documentation = {
-                        border = "none",
-                        winhighlight = "Normal:NormalFloat,FloatBorder:NormalFloat,CursorLine:Visual,Search:None",
+                        border = "rounded",
+                        winhighlight = "Normal:NormalFloat,FloatBorder:CmpBorder,CursorLine:Visual,Search:None",
                     },
                 },
                 mapping = cmp.mapping.preset.insert({
@@ -45,6 +50,12 @@ return {
                     { name = "buffer" },
                     { name = "path" },
                 }),
+            })
+
+            -- Leader is Space: use Space Space in Normal mode, not Insert mode.
+            -- Ctrl-Space remains available while typing without consuming spaces.
+            vim.keymap.set("n", "<leader><Space>", "a<C-Space>", {
+                remap = true, desc = "Open completion manually",
             })
         end,
     },

@@ -20,7 +20,7 @@ if vim.fn.has("nvim-0.13") == 1 then
     map("n", "<M-.>", function() match(1) end, { desc = "Multi-cursor: add next match" })
     map("n", "<M-,>", function() match(-1) end, { desc = "Multi-cursor: add previous match" })
     map("n", "<leader>ma", "zq*", { desc = "Multi-cursor: all word matches" })
-    map("n", "<M-:>", "q=n", { desc = "Multi-cursor: skip next match" })
+    map("n", "<M-S-.>", "q=n", { desc = "Multi-cursor: skip next match" })
     map("n", "<leader>ms", "q=n", { desc = "Multi-cursor: skip next match" })
     map("n", "<leader>mS", "q=N", { desc = "Multi-cursor: skip previous match" })
     map("n", "<leader>md", "Q", { desc = "Multi-cursor: add/remove cursor" })

@@ -1,44 +1,4 @@
--- Native insert completion on Nvim 0.13; keep the old stack on 0.12.
-if vim.fn.has("nvim-0.13") == 1 then
-    vim.opt.completeopt = { "menuone", "noselect", "popup" }
-    vim.opt.autocomplete = true
-    vim.opt.complete = { ".", "w", "b" }
-    local group = vim.api.nvim_create_augroup("native-completion", { clear = true })
-    vim.api.nvim_create_autocmd("LspAttach", {
-        group = group,
-        callback = function(ev)
-            local client = vim.lsp.get_client_by_id(ev.data.client_id)
-            if client and client:supports_method("textDocument/completion", ev.buf) then
-                vim.lsp.completion.enable(true, client.id, ev.buf, { autotrigger = true })
-                vim.bo[ev.buf].omnifunc = "v:lua.vim.lsp.omnifunc"
-                vim.opt_local.complete:prepend("o")
-            end
-        end,
-    })
-    vim.keymap.set("i", "<C-Space>", function()
-        if vim.fn.pumvisible() == 1 then return end
-        vim.lsp.completion.get()
-    end, { desc = "LSP completion" })
-    vim.keymap.set("i", "<CR>", function()
-        if vim.fn.pumvisible() == 1 and vim.fn.complete_info({ "selected" }).selected >= 0 then
-            return "<C-y>"
-        end
-        return "<CR>"
-    end, { expr = true, desc = "Confirm selected completion or newline" })
-    for _, entry in ipairs({ { "<Tab>", 1 }, { "<S-Tab>", -1 } }) do
-        vim.keymap.set({ "i", "s" }, entry[1], function()
-            if vim.fn.pumvisible() == 1 then
-                return entry[2] == 1 and "<C-n>" or "<C-p>"
-            end
-            if vim.snippet.active({ direction = entry[2] }) then
-                return "<Cmd>lua vim.snippet.jump(" .. entry[2] .. ")<CR>"
-            end
-            return entry[1]
-        end, { expr = true, desc = "Completion or snippet navigation" })
-    end
-    return {}
-end
-
+-- Keep the full completion stack until native completion supports our snippet workflow.
 return {
     {
         "hrsh7th/nvim-cmp",

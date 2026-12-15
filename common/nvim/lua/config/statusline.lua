@@ -17,6 +17,8 @@ local function highlights()
     vim.api.nvim_set_hl(0, "DotStatusBody", { fg = "#e4e4ef", bg = "#453d41" })
     vim.api.nvim_set_hl(0, "DotStatusGitAdd", { fg = "#73c936", bg = "#453d41" })
     vim.api.nvim_set_hl(0, "DotStatusGitDelete", { fg = "#f43841", bg = "#453d41" })
+    vim.api.nvim_set_hl(0, "DotStatusPositionLabel", { fg = "#95a99f", bg = "#453d41" })
+    vim.api.nvim_set_hl(0, "DotStatusPositionValue", { fg = "#e4e4ef", bg = "#453d41", bold = true })
     vim.api.nvim_set_hl(0, "DotStatusMuted", { fg = "#95a99f", bg = "#181818" })
 end
 -- Cache Git information per buffer; never spawn Git during statusline redraw.
@@ -106,7 +108,8 @@ function M.render()
         .. "%#DotStatusBody# %f %m%r "
         .. "%#DotStatusMuted# " .. table.concat(diagnostics, " ")
         .. "%= %y  %p%% "
-        .. "%#DotStatusBody# %l:%c "
+        .. "%#DotStatusPositionLabel# Ln %#DotStatusPositionValue#%l"
+        .. "%#DotStatusPositionLabel#  Col %#DotStatusPositionValue#%c "
 end
 highlights()
 vim.api.nvim_create_autocmd("ColorScheme", {

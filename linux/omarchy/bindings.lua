@@ -45,12 +45,7 @@ bind("SUPER + SHIFT + S", "Split ratio 66%", hl.dsp.layout("splitratio 0.666 exa
 bind("SUPER + SHIFT + D", "Split ratio 100%", hl.dsp.layout("splitratio 1.0 exact"))
 bind("SUPER + SHIFT + F", "Split ratio 133%", hl.dsp.layout("splitratio 1.333 exact"))
 
--- Workspaces: normal number keys (not layout-dependent keycodes)
-for n = 1, 9 do
-  bind("SUPER + " .. n, "Workspace " .. n, hl.dsp.focus({ workspace = tostring(n) }))
-  bind("SUPER + SHIFT + " .. n, "Move to workspace " .. n,
-    hl.dsp.window.move({ workspace = tostring(n) }))
-end
+-- Omarchy handles the number keys using the focused monitor's workspaces.
 bind("SUPER + N", "Next workspace", hl.dsp.focus({ workspace = "r+1" }))
 bind("SUPER + B", "Previous workspace", hl.dsp.focus({ workspace = "r-1" }))
 bind("SUPER + SHIFT + N", "Move to next workspace", hl.dsp.window.move({ workspace = "r+1" }))

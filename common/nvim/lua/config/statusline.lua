@@ -108,8 +108,7 @@ function M.render()
         .. "%#DotStatusBody# %f %m%r "
         .. "%#DotStatusMuted# " .. table.concat(diagnostics, " ")
         .. "%= %y  %p%% "
-        .. "%#DotStatusPositionLabel# Ln %#DotStatusPositionValue#%l"
-        .. "%#DotStatusPositionLabel#  Col %#DotStatusPositionValue#%c "
+        .. "%#DotStatusPositionValue# %l%#DotStatusPositionLabel#:%#DotStatusPositionValue#%c "
 end
 highlights()
 vim.api.nvim_create_autocmd("ColorScheme", {

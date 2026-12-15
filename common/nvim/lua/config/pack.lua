@@ -48,7 +48,7 @@ vim.pack.add({
     gh("williamboman/mason.nvim"),
     gh("williamboman/mason-lspconfig.nvim"),
     gh("folke/lazydev.nvim"),
-    { src = gh("neovim-treesitter/nvim-treesitter"), version = "main" },
+    { src = gh("nvim-treesitter/nvim-treesitter"), version = "main" },
     { src = gh("nvim-treesitter/nvim-treesitter-context"), version = "master" },
     gh("nvim-telescope/telescope.nvim"),
     gh("nvim-telescope/telescope-fzf-native.nvim"),

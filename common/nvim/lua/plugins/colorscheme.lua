@@ -84,16 +84,20 @@ return {
             set(0, "FoldColumn", { fg = colors.bg4, bg = colors.bg })
 
             -- Keep floating documentation and LSP hover dark and high contrast.
-            -- Completion itself uses Pmenu and intentionally has no visible border.
+            -- Completion uses a lighter Gruber panel and a visible border.
             set(0, "NormalFloat", { fg = colors.fg, bg = colors.bg1 })
             set(0, "FloatBorder", { fg = colors.bg4, bg = colors.bg1 })
             set(0, "FloatTitle", { fg = colors.yellow, bg = colors.bg1, bold = true })
-            set(0, "Pmenu", { fg = colors.fg, bg = colors.bg })
-            set(0, "PmenuSel", { fg = colors.white, bg = colors.bg2 })
-            set(0, "PmenuKind", { fg = colors.niagara, bg = colors.bg })
-            set(0, "PmenuExtra", { fg = colors.quartz, bg = colors.bg })
+            set(0, "Pmenu", { fg = colors.fg, bg = colors.bg1 })
+            set(0, "CmpBorder", { fg = colors.niagara, bg = colors.bg1 })
+            set(0, "PmenuSel", { fg = colors.yellow, bg = colors.bg2, bold = true })
+            set(0, "PmenuKind", { fg = colors.niagara, bg = colors.bg1 })
+            set(0, "PmenuExtra", { fg = colors.quartz, bg = colors.bg1 })
             set(0, "PmenuSbar", { bg = colors.bg1 })
-            set(0, "PmenuThumb", { bg = colors.bg4 })
+            set(0, "PmenuThumb", { bg = colors.niagara1 })
+            set(0, "CmpItemAbbrMatch", { fg = colors.yellow, bold = true })
+            set(0, "CmpItemAbbrMatchFuzzy", { fg = colors.yellow, bold = true })
+            set(0, "CmpItemAbbrDeprecated", { fg = colors.quartz, strikethrough = true })
 
             -- Statusline/tabline keep the low-contrast Gruber UI with yellow
             -- used only for the active/current element.

@@ -1,5 +1,5 @@
 return {
-    "neovim-treesitter/nvim-treesitter",
+    "nvim-treesitter/nvim-treesitter",
     branch = "main",
     build = ":TSUpdate",
     priority = 1000,

@@ -14,7 +14,7 @@ return {
     {
         "williamboman/mason-lspconfig.nvim",
         dependencies = { "williamboman/mason.nvim" },
-        opts = {},
+        opts = { automatic_enable = false },
     },
     {
         "neovim/nvim-lspconfig",
@@ -39,8 +39,7 @@ return {
                 capabilities = capabilities,
             })
 
-            -- Lua-specific settings. Installed Mason servers are enabled by
-            -- mason-lspconfig automatically.
+            -- Lua-specific settings. Servers are enabled manually via :lsp enable.
             vim.lsp.config("lua_ls", {
                 settings = {
                     Lua = {
@@ -55,7 +54,7 @@ return {
             vim.api.nvim_create_autocmd("LspAttach", {
                 group = vim.api.nvim_create_augroup("lsp-keymaps", { clear = true }),
                 callback = function(event)
-                    local opts = { buffer = event.buf, silent = true }
+                    local opts = { buf = event.buf, silent = true }
                     local map = function(lhs, rhs, desc)
                         vim.keymap.set("n", lhs, rhs, vim.tbl_extend("force", opts, { desc = desc }))
                     end

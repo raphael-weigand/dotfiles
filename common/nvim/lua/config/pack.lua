@@ -37,7 +37,6 @@ vim.pack.add({
     gh("nvim-tree/nvim-web-devicons"),
     gh("nvim-mini/mini.icons"),
     gh("blazkowolf/gruber-darker.nvim"),
-    gh("nvim-lualine/lualine.nvim"),
     gh("hrsh7th/nvim-cmp"),
     gh("hrsh7th/cmp-nvim-lsp"),
     gh("hrsh7th/cmp-buffer"),
@@ -46,7 +45,6 @@ vim.pack.add({
     gh("rafamadriz/friendly-snippets"),
     gh("neovim/nvim-lspconfig"),
     gh("williamboman/mason.nvim"),
-    gh("williamboman/mason-lspconfig.nvim"),
     gh("folke/lazydev.nvim"),
     { src = gh("nvim-treesitter/nvim-treesitter"), version = "main" },
     { src = gh("nvim-treesitter/nvim-treesitter-context"), version = "master" },
@@ -63,10 +61,9 @@ vim.pack.add({
 })
 
 setup(spec("colorscheme", 1))
-setup(spec("lualine", 1))
+require("config.statusline")
 setup(spec("completions", 1))
 setup(spec("lsp-config", 1), "mason")
-setup(spec("lsp-config", 2), "mason-lspconfig")
 setup(spec("lsp-config", 3))
 setup(spec("lsp-config", 3).dependencies[3], "lazydev")
 setup(spec("treesitter"))

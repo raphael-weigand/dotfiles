@@ -3,7 +3,11 @@ require("vim-options")
 -- Load custom commands and keymaps
 require("cmd")
 -- Setup plugin manager
-require("config.lazy")
+if vim.fn.has("nvim-0.13") == 1 and vim.env.NVIM_USE_LAZY ~= "1" then
+    require("config.pack")
+else
+    require("config.lazy")
+end
 
 vim.api.nvim_create_autocmd({ "UIEnter", "ColorScheme" }, {
   callback = function()

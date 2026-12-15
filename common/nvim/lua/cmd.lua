@@ -3,7 +3,11 @@ vim.api.nvim_create_autocmd("TextYankPost", {
     desc = "Highlight yanked text",
     group = vim.api.nvim_create_augroup("highlight-yank", { clear = true }),
     callback = function()
-        vim.highlight.on_yank()
+        if vim.hl.hl_op then
+            vim.hl.hl_op()
+        else
+            vim.hl.on_yank()
+        end
     end,
 })
 

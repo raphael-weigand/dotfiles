@@ -9,6 +9,9 @@ else
     require("config.lazy")
 end
 
+-- Restore and save native project sessions after plugin setup.
+require("config.sessions")
+
 vim.api.nvim_create_autocmd({ "UIEnter", "ColorScheme" }, {
   callback = function()
     local normal = vim.api.nvim_get_hl(0, { name = "Normal" })

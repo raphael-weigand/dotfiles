@@ -86,7 +86,7 @@ local function git_status(buf)
     local state = git_cache[buf]
     if not state then return "" end
     local branch = state.branch:gsub("%%", "%%%%")
-    local text = " " .. branch .. (state.dirty and "*" or "") .. " "
+    local text = " " .. branch .. (state.dirty and "*" or "")
     if (state.added or 0) > 0 then text = text .. "%#DotStatusGitAdd# +" .. state.added end
     if (state.removed or 0) > 0 then text = text .. "%#DotStatusGitDelete# -" .. state.removed end
     return text

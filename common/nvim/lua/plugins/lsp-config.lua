@@ -14,7 +14,7 @@ return {
     {
         "williamboman/mason-lspconfig.nvim",
         dependencies = { "williamboman/mason.nvim" },
-        opts = {},
+        opts = { automatic_enable = false },
     },
     {
         "neovim/nvim-lspconfig",
@@ -39,8 +39,7 @@ return {
                 capabilities = capabilities,
             })
 
-            -- Lua-specific settings. Installed Mason servers are enabled by
-            -- mason-lspconfig automatically.
+            -- Lua-specific settings. Servers are enabled manually via :lsp enable.
             vim.lsp.config("lua_ls", {
                 settings = {
                     Lua = {
